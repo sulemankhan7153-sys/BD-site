@@ -1,0 +1,1003 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Eshu 🩵</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Poppins:wght@300;400;500;600;700&family=Dancing+Script:wght@500;600;700&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Poppins', sans-serif;
+  min-height: 100vh;
+  overflow-x: hidden;
+  color: #825478;
+  background: linear-gradient(135deg, #ffd9fc, #ffdfff, #ffe1f1);
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+}
+
+.sky {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  z-index: -1;
+  pointer-events: none;
+}
+
+.cloud {
+  position: absolute;
+  width: 180px;
+  height: 55px;
+  border-radius: 50px;
+  background: rgba(255, 255, 255, 0.7);
+  animation: cloudMove 25s linear infinite;
+}
+
+.cloud::before,
+.cloud::after {
+  content: "";
+  position: absolute;
+  background: inherit;
+  border-radius: 50%;
+}
+
+.cloud::before {
+  width: 75px;
+  height: 75px;
+  top: -35px;
+  left: 25px;
+}
+
+.cloud::after {
+  width: 95px;
+  height: 95px;
+  top: -45px;
+  right: 20px;
+}
+
+.cloud:nth-child(1) { top: 15%; left: -220px; }
+.cloud:nth-child(2) { top: 48%; left: -250px; animation-delay: 9s; }
+.cloud:nth-child(3) { top: 75%; left: -200px; animation-delay: 17s; }
+
+@keyframes cloudMove {
+  from { transform: translateX(-10px); }
+  to { transform: translateX(120vw); }
+}
+
+.sparkle {
+  position: absolute;
+  color: rgba(255, 255, 255, 0.63);
+  animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+  from { opacity: .3; transform: scale(.7); }
+  to { opacity: 1; transform: scale(1.3); }
+}
+
+header {
+  display: flex;
+  justify-content: flex-end;
+  padding: 15px 20px;
+  position: relative;
+  z-index: 5;
+}
+
+.music-btn {
+  background: rgba(255,255,255,.85);
+  color: #638db9;
+  border: 1px solid white;
+  border-radius: 30px;
+  padding: 10px 17px;
+  box-shadow: 0 5px 15px #8bb8dc55;
+}
+
+.page {
+  display: none;
+  min-height: 78vh;
+  padding: 25px 18px 40px;
+  text-align: center;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  animation: pageIn .7s ease;
+}
+
+.page.active {
+  display: flex;
+}
+
+@keyframes pageIn {
+  from { opacity: 0; transform: translateY(18px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+h1, h2 {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  color: #8a65b5;
+}
+
+h1 {
+  font-size: clamp(3rem, 9vw, 5rem);
+  color: #e88abd;
+  text-shadow: 0 3px 12px #ffffff;
+  animation: glow 2s infinite alternate;
+}
+
+h2 {
+  font-size: clamp(2.3rem, 6vw, 3.4rem);
+  margin-bottom: 18px;
+  text-shadow: 0 2px 10px #ffffff;
+}
+
+@keyframes glow {
+  from { text-shadow: 0 2px 8px #fff, 0 0 8px #a9dfff; }
+  to { text-shadow: 0 2px 15px #fff, 0 0 20px #75bce9; }
+}
+
+p {
+  line-height: 1.9;
+  font-size: 1rem;
+}
+
+.main-card {
+  width: min(680px, 94%);
+  padding: 30px 23px;
+  border-radius: 28px;
+  background: rgba(255,255,255,.68);
+  border: 1px solid rgba(255,255,255,.9);
+  box-shadow: 0 12px 35px #a77bb533;
+  backdrop-filter: blur(9px);
+}
+
+.subtitle {
+  margin-top: 15px;
+  color: #89658e;
+}
+
+.big-heart {
+  font-size: 75px;
+  color: #75c7f2;
+  margin: 15px;
+  animation: heartbeat 1.5s infinite;
+  text-shadow: 0 5px 15px #85c9f077;
+}
+
+@keyframes heartbeat {
+  50% { transform: scale(1.15); }
+}
+
+.nav {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px auto 35px;
+}
+
+.nav button, .surprise-btn {
+  padding: 12px 25px;
+  border-radius: 30px;
+  color: white;
+  background: linear-gradient(120deg, #83c9ed, #a88bd9);
+  box-shadow: 0 5px 15px #9c6dbb55;
+  transition: .25s;
+}
+
+.nav button:hover, .surprise-btn:hover {
+  transform: translateY(-3px);
+}
+
+.nav button:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+/* BALLOONS */
+
+.balloon-area {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 24px;
+  max-width: 550px;
+  margin: 25px auto;
+}
+
+.balloon {
+  position: relative;
+  width: 72px;
+  height: 95px;
+  border-radius: 50% 50% 46% 46%;
+  background: linear-gradient(135deg, #d9f4ff, #80c9f0, #a6dcf5);
+  box-shadow: inset -10px -8px 15px #58a9d755,
+              inset 8px 7px 15px #ffffffbb,
+              0 8px 16px #6bb4d744;
+  animation: floatBalloon 2.5s ease-in-out infinite alternate;
+}
+
+.balloon::before {
+  content: "";
+  position: absolute;
+  bottom: -8px;
+  left: 31px;
+  border-left: 5px solid transparent;
+  border-right: 5px solid transparent;
+  border-top: 10px solid #8ac8e8;
+}
+
+.balloon::after {
+  content: "";
+  position: absolute;
+  width: 1px;
+  height: 48px;
+  background: #8d9fbc;
+  top: 103px;
+  left: 36px;
+}
+
+.balloon.popped {
+  animation: pop .3s forwards;
+  pointer-events: none;
+}
+
+@keyframes floatBalloon {
+  from { transform: translateY(0) rotate(-4deg); }
+  to { transform: translateY(-15px) rotate(4deg); }
+}
+
+@keyframes pop {
+  to { transform: scale(1.7); opacity: 0; }
+}
+
+.pop-message {
+  min-height: 35px;
+  color: #6a9fc7;
+  font-weight: 600;
+}
+
+/* SKY BLUE CAKE */
+
+.cake {
+  width: 190px;
+  height: 155px;
+  position: relative;
+  margin: 30px auto 25px;
+  animation: cakeFloat 3s ease-in-out infinite;
+}
+
+.cake-top {
+  position: absolute;
+  width: 190px;
+  height: 48px;
+  top: 0;
+  border-radius: 50%;
+  background: #eafaff;
+  border: 5px solid #85c9ed;
+  z-index: 2;
+}
+
+.cake-layer {
+  position: absolute;
+  top: 23px;
+  width: 190px;
+  height: 75px;
+  border-radius: 10px 10px 25px 25px;
+  background: linear-gradient(90deg, #6eb7e5, #b9eaff, #79c2e9);
+  box-shadow: inset 0 -9px 10px #5a9fce55;
+}
+
+.cake-layer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 22px;
+  background: #f4fbff;
+  border-radius: 50%;
+}
+
+.cake-layer::after {
+  content: "✦  ♡  ✦  ♡  ✦";
+  position: absolute;
+  top: 38px;
+  width: 100%;
+  color: #ffffff;
+  font-size: 17px;
+  text-align: center;
+}
+
+.candle {
+  position: absolute;
+  top: -48px;
+  left: 88px;
+  width: 14px;
+  height: 43px;
+  border-radius: 5px;
+  background: repeating-linear-gradient(
+    45deg,
+    #ffffff 0 6px,
+    #bca3e9 6px 12px
+  );
+  z-index: 4;
+}
+
+.flame {
+  position: absolute;
+  width: 17px;
+  height: 25px;
+  top: -25px;
+  left: -2px;
+  background: #ffda75;
+  border-radius: 50% 50% 50% 0;
+  transform: rotate(-45deg);
+  box-shadow: 0 0 15px #ffcf68;
+  animation: flicker .5s infinite alternate;
+}
+
+@keyframes flicker {
+  to { transform: rotate(-45deg) scale(1.15); }
+}
+
+@keyframes cakeFloat {
+  50% { transform: translateY(-10px); }
+}
+
+/* MESSAGE */
+
+.message-text {
+  font-size: 1rem;
+  color: #7e5470;
+  white-space: pre-line;
+}
+
+.highlight {
+  color: #b866b4;
+  font-weight: 700;
+}
+
+/* CALENDAR */
+
+.calendar {
+  width: min(390px, 95%);
+  margin: 15px auto;
+  padding: 22px;
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 22px;
+  box-shadow: 0 10px 25px #b57ba833;
+}
+
+.month {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 38px;
+  color: #639fc7;
+  margin-bottom: 15px;
+}
+
+.calendar-grid {
+  display: grid;
+  grid-template-columns: repeat(7, 1fr);
+  gap: 7px;
+}
+
+.calendar-grid div {
+  padding: 9px 0;
+  border-radius: 50%;
+  font-size: 14px;
+}
+
+.weekday {
+  font-weight: 700;
+  color: #8b72bb;
+}
+
+.special-date {
+  background: linear-gradient(135deg, #83c9ed, #ad91e7);
+  color: white;
+  font-weight: bold;
+  box-shadow: 0 3px 10px #b889d877;
+}
+
+/* SURPRISE */
+
+.gift {
+  font-size: 100px;
+  animation: giftBounce 1.4s infinite alternate;
+  margin: 15px;
+}
+
+@keyframes giftBounce {
+  to { transform: translateY(-13px) rotate(5deg); }
+}
+
+/* 3D TEDDY BEARS */
+
+.teddy-stage {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 35px auto 25px;
+  position: relative;
+  min-height: 210px;
+}
+
+.teddy {
+  width: 125px;
+  height: 150px;
+  position: relative;
+  animation: teddyBounce 2.2s ease-in-out infinite;
+  filter: drop-shadow(0 12px 8px #77528a33);
+}
+
+.teddy.lavender {
+  animation-delay: .5s;
+}
+
+@keyframes teddyBounce {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50% { transform: translateY(-12px) rotate(2deg); }
+}
+
+.teddy .ear {
+  position: absolute;
+  top: 0;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  background: var(--fur);
+  box-shadow: inset -5px -5px 8px var(--shade),
+              inset 5px 4px 8px var(--light);
+}
+
+.teddy .ear.left { left: 10px; }
+.teddy .ear.right { right: 10px; }
+
+.teddy .ear::after {
+  content: "";
+  position: absolute;
+  inset: 10px;
+  border-radius: 50%;
+  background: var(--inner);
+}
+
+.teddy .head {
+  position: absolute;
+  width: 100px;
+  height: 95px;
+  left: 12px;
+  top: 15px;
+  border-radius: 48% 48% 45% 45%;
+  background: var(--fur);
+  box-shadow: inset -10px -9px 13px var(--shade),
+              inset 8px 7px 14px var(--light),
+              0 5px 10px #76528a22;
+  z-index: 2;
+}
+
+.teddy .muzzle {
+  position: absolute;
+  width: 43px;
+  height: 32px;
+  left: 29px;
+  bottom: 13px;
+  border-radius: 50%;
+  background: var(--inner);
+}
+
+.teddy .nose {
+  position: absolute;
+  width: 13px;
+  height: 9px;
+  background: #80576d;
+  border-radius: 50%;
+  top: 9px;
+  left: 15px;
+}
+
+.teddy .eye {
+  position: absolute;
+  top: 38px;
+  width: 7px;
+  height: 9px;
+  background: #49364a;
+  border-radius: 50%;
+}
+
+.teddy .eye.left { left: 28px; }
+.teddy .eye.right { right: 28px; }
+
+.teddy .body {
+  position: absolute;
+  width: 85px;
+  height: 75px;
+  top: 88px;
+  left: 20px;
+  border-radius: 45% 45% 40% 40%;
+  background: var(--fur);
+  box-shadow: inset -8px -8px 12px var(--shade),
+              inset 8px 7px 12px var(--light);
+}
+
+.teddy .belly {
+  position: absolute;
+  width: 44px;
+  height: 48px;
+  background: var(--inner);
+  border-radius: 50%;
+  top: 13px;
+  left: 21px;
+}
+
+.teddy .arm {
+  position: absolute;
+  width: 30px;
+  height: 48px;
+  top: 98px;
+  border-radius: 30px;
+  background: var(--fur);
+  box-shadow: inset -5px -4px 8px var(--shade),
+              inset 4px 3px 8px var(--light);
+  z-index: 3;
+}
+
+.teddy .arm.left { left: 5px; transform: rotate(25deg); }
+.teddy .arm.right { right: 5px; transform: rotate(-25deg); }
+
+.teddy .foot {
+  position: absolute;
+  width: 38px;
+  height: 25px;
+  bottom: -3px;
+  background: var(--fur);
+  border-radius: 50%;
+  box-shadow: inset -4px -3px 6px var(--shade);
+  z-index: 4;
+}
+
+.teddy .foot.left { left: 20px; }
+.teddy .foot.right { right: 20px; }
+
+.teddy.pink {
+  --fur: #f6a9d0;
+  --shade: #d66da9;
+  --light: #fff0f8;
+  --inner: #ffe0ef;
+}
+
+.teddy.lavender {
+  --fur: #c6a9ef;
+  --shade: #9271c9;
+  --light: #f4eaff;
+  --inner: #eadcff;
+}
+
+.teddy-caption {
+  font-family: 'Dancing Script', cursive;
+  font-weight: 700;
+  font-size: 29px;
+  color: #a44f9e;
+  margin: 12px;
+}
+
+@media(max-width: 450px) {
+  .teddy-stage { gap: 5px; transform: scale(.88); }
+  .main-card { padding: 24px 17px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="sky">
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <div class="cloud"></div>
+  <span class="sparkle" style="top:15%;left:15%">✦</span>
+  <span class="sparkle" style="top:30%;right:15%">✧</span>
+  <span class="sparkle" style="top:65%;left:12%">✦</span>
+  <span class="sparkle" style="top:80%;right:18%">✧</span>
+</div>
+
+<header>
+  <button class="music-btn" id="musicButton" onclick="toggleMusic()">♫ Start Music</button>
+</header>
+
+<!-- PAGE 1 -->
+<section class="page active">
+  <div class="main-card">
+    <h1>Happy Birthday My Dear Best Friend Eshu!</h1>
+    <p class="subtitle">A little world full of love, happiness and surprises, made just for you! 🦋</p>
+    <p style="font-size:35px;margin-top:20px">🎀 🌷 ✨</p>
+  </div>
+</section>
+
+<!-- PAGE 2 -->
+<section class="page">
+  <div class="main-card">
+    <h2>Pop the Balloons! 🎈</h2>
+    <p>Tap all five balloons and make your birthday sky sparkle!</p>
+    <div class="balloon-area">
+      <div class="balloon" onclick="popBalloon(this)"></div>
+      <div class="balloon" onclick="popBalloon(this)"></div>
+      <div class="balloon" onclick="popBalloon(this)"></div>
+      <div class="balloon" onclick="popBalloon(this)"></div>
+      <div class="balloon" onclick="popBalloon(this)"></div>
+    </div>
+    <div class="pop-message" id="popMessage">5 balloons waiting for you! 🩵</div>
+  </div>
+</section>
+
+<!-- PAGE 3 -->
+<section class="page">
+  <div class="main-card">
+    <h2>A Cake Just for You! </h2>
+
+    <div class="cake">
+      <div class="cake-top"></div>
+      <div class="cake-layer"></div>
+      <div class="candle">
+        <div class="flame"></div>
+      </div>
+    </div>
+
+    <p>May your special day be filled with sweet moments, beautiful memories and endless smiles.</p>
+    <p class="highlight" style="margin-top:15px">You deserve all the happiness in the world! 🩵</p>
+  </div>
+</section>
+
+<!-- PAGE 4 -->
+<section class="page">
+  <div class="main-card">
+    <h2>Birthday Wishes 🌸</h2>
+    <p class="message-text">
+Happy Birthday to an amazing person! 💕
+
+May your life always be filled with happiness, peace and endless blessings.
+
+May every new day bring you beautiful opportunities, lovely memories and countless reasons to smile.
+
+Keep shining, keep smiling and never stop being the wonderful person you are.
+
+Wishing you a year as beautiful and special as your heart! 🦋
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 5 -->
+<section class="page">
+  <div class="main-card">
+    <h2>A Little Message for My Bestie 💗</h2>
+    <p class="message-text">
+I feel so lucky to have you in my life.
+
+Honestly, I had never experienced a friendship like this before. But you gave me so much love, care and happiness that you made me realize how beautiful it is to have a true friend.
+
+You made me feel valued and loved. Thank you for giving me a reason to believe in friendship.
+
+I'm truly lucky that you're my bestie, and I hope our bond stays special forever.
+
+<span class="highlight">You are one of the sweetest parts of my life! 🥹💕</span>
+    </p>
+  </div>
+</section>
+
+<!-- PAGE 6 -->
+<section class="page">
+  <div class="main-card">
+    <h2>June — Your Special Month 🌷</h2>
+    <p>A little reminder that someone as special as you was born this month!</p>
+    <div class="calendar">
+      <div class="month">June 💗</div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+    </div>
+    <p class="highlight">15 — A day worth celebrating! </p>
+  </div>
+</section>
+
+<!-- PAGE 7 -->
+<section class="page">
+  <div class="main-card">
+    <h2>Some Special Words for You 💜</h2>
+    <p class="message-text">
+You are kind.
+You are precious.
+You are a beautiful soul.
+You bring happiness.
+You make ordinary moments special.
+
+Never underestimate how much your presence means to the people who care about you.
+
+<span class="highlight">Stay the wonderful person you are, Bestie! 💗</span>
+    </p>
+    <div style="font-size:35px;margin-top:15px">🦋 🌸 🎀</div>
+  </div>
+</section>
+
+<!-- PAGE 8 -->
+<section class="page">
+  <div class="main-card">
+    <h2>A Little Surprise! 🎁</h2>
+    <div class="gift">🎁</div>
+    <p>There is something special waiting for you...</p>
+    <button class="surprise-btn" onclick="revealSurprise()">Open Your Surprise 💗</button>
+    <p id="surpriseText" style="margin-top:20px;font-weight:600"></p>
+  </div>
+</section>
+
+<!-- PAGE 9 -->
+<section class="page">
+  <div class="main-card">
+    <h2>One Last Birthday Wish! ✨</h2>
+    <div class="big-heart">♥</div>
+    <p class="message-text">
+May your smile never fade,
+may your dreams come true,
+and may happiness always find its way to you.
+
+May this new chapter of your life be full of beautiful surprises and unforgettable moments.
+
+<span class="highlight">Happy Birthday once again, Bestie! 💕</span>
+    </p>
+    <div style="font-size:35px;margin-top:15px">🌷 🦋 🎀</div>
+  </div>
+</section>
+
+<!-- PAGE 10 -->
+<section class="page">
+  <div class="main-card">
+    <h2>Forever My Bestie! </h2>
+    <p>Sending you the biggest teddy bear love! 💗</p>
+
+    <div class="teddy-stage">
+
+      <div class="teddy pink">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="muzzle"><div class="nose"></div></div>
+        </div>
+        <div class="body"><div class="belly"></div></div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+        <div class="foot left"></div>
+        <div class="foot right"></div>
+      </div>
+
+      <div class="teddy lavender">
+        <div class="ear left"></div>
+        <div class="ear right"></div>
+        <div class="head">
+          <div class="eye left"></div>
+          <div class="eye right"></div>
+          <div class="muzzle"><div class="nose"></div></div>
+        </div>
+        <div class="body"><div class="belly"></div></div>
+        <div class="arm left"></div>
+        <div class="arm right"></div>
+        <div class="foot left"></div>
+        <div class="foot right"></div>
+      </div>
+
+    </div>
+
+    <div class="teddy-caption">Lots of love, Bestie! 💕</div>
+
+    <p style="margin-top:18px;font-weight:600;color:#8b66b8">
+      From your best friend,<br>
+      Noor Fatima 💗
+    </p>
+  </div>
+</section>
+
+<div class="nav">
+  <button id="backButton" onclick="changePage(-1)" disabled>← Back</button>
+  <button id="nextButton" onclick="changePage(1)">Next →</button>
+</div>
+
+<script>
+/* PAGE NAVIGATION */
+
+let currentPage = 0;
+const pages = document.querySelectorAll(".page");
+
+function changePage(direction) {
+  pages[currentPage].classList.remove("active");
+  currentPage += direction;
+
+  if (currentPage < 0) currentPage = 0;
+  if (currentPage >= pages.length) currentPage = pages.length - 1;
+
+  pages[currentPage].classList.add("active");
+
+  document.getElementById("backButton").disabled = currentPage === 0;
+  document.getElementById("nextButton").disabled =
+    currentPage === pages.length - 1;
+}
+
+/* SOUND EFFECTS */
+
+let audioContext;
+
+function getAudio() {
+  if (!audioContext) {
+    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+  }
+
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+
+  return audioContext;
+}
+
+function playTone(frequency, duration, volume = 0.07, type = "sine") {
+  const ctx = getAudio();
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+
+  oscillator.type = type;
+  oscillator.frequency.value = frequency;
+
+  gain.gain.setValueAtTime(volume, ctx.currentTime);
+  gain.gain.exponentialRampToValueAtTime(
+    0.001,
+    ctx.currentTime + duration
+  );
+
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+
+  oscillator.start();
+  oscillator.stop(ctx.currentTime + duration);
+}
+
+function playClickSound() {
+  playTone(660, 0.09, 0.045);
+}
+
+document.addEventListener("click", function(event) {
+  if (event.target.closest("button")) {
+    playClickSound();
+  }
+});
+
+/* HAPPY BIRTHDAY MUSIC */
+
+let musicPlaying = false;
+let musicTimer = null;
+let noteIndex = 0;
+
+const melody = [
+  [392, 0.3], [392, 0.3], [440, 0.6], [392, 0.6],
+  [523, 0.6], [494, 1],
+  [392, 0.3], [392, 0.3], [440, 0.6], [392, 0.6],
+  [587, 0.6], [523, 1],
+  [392, 0.3], [392, 0.3], [784, 0.6], [659, 0.6],
+  [523, 0.6], [494, 0.6], [440, 1],
+  [698, 0.3], [698, 0.3], [659, 0.6], [523, 0.6],
+  [587, 0.6], [523, 1]
+];
+
+function playNextNote() {
+  if (!musicPlaying) return;
+
+  const [frequency, duration] = melody[noteIndex];
+
+  playTone(frequency, duration * 0.85, 0.035, "sine");
+
+  noteIndex = (noteIndex + 1) % melody.length;
+  musicTimer = setTimeout(playNextNote, duration * 1000);
+}
+
+function toggleMusic() {
+  getAudio();
+  const button = document.getElementById("musicButton");
+
+  if (!musicPlaying) {
+    musicPlaying = true;
+    button.textContent = "♫ Pause Music";
+    playNextNote();
+  } else {
+    musicPlaying = false;
+    clearTimeout(musicTimer);
+    button.textContent = "♫ Start Music";
+  }
+}
+
+/* BALLOONS */
+
+let poppedCount = 0;
+
+function popBalloon(balloon) {
+  if (balloon.classList.contains("popped")) return;
+
+  balloon.classList.add("popped");
+  poppedCount++;
+
+  playTone(880, 0.12, 0.08, "triangle");
+
+  document.getElementById("popMessage").textContent =
+    poppedCount === 5
+      ? "All balloons popped! Happy Birthday Eshu! 🎉"
+      : (5 - poppedCount) + " balloons left! 🩵";
+
+  for (let i = 0; i < 5; i++) {
+    const confetti = document.createElement("span");
+    confetti.textContent = "✨";
+    confetti.style.position = "fixed";
+    confetti.style.left = (20 + Math.random() * 60) + "%";
+    confetti.style.top = (25 + Math.random() * 40) + "%";
+    confetti.style.fontSize = "20px";
+    confetti.style.pointerEvents = "none";
+    confetti.style.zIndex = "10";
+    document.body.appendChild(confetti);
+
+    setTimeout(() => confetti.remove(), 900);
+  }
+}
+
+/* JUNE CALENDAR */
+
+const calendarGrid = document.getElementById("calendarGrid");
+const weekdays = ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"];
+
+weekdays.forEach(day => {
+  const cell = document.createElement("div");
+  cell.textContent = day;
+  cell.className = "weekday";
+  calendarGrid.appendChild(cell);
+});
+
+calendarGrid.appendChild(document.createElement("div"));
+
+for (let day = 1; day <= 30; day++) {
+  const cell = document.createElement("div");
+  cell.textContent = day;
+
+  if (day === 15) {
+    cell.className = "special-date";
+  }
+
+  calendarGrid.appendChild(cell);
+}
+
+/* SURPRISE */
+
+function revealSurprise() {
+  document.getElementById("surpriseText").textContent =
+    "Surprise! You are loved more than words can say, Bestie! 🦋";
+
+  playTone(784, 0.25, 0.08);
+}
+</script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
